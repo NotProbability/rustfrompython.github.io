@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rust roadmap for Python programmers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8eeed;--surface:#f6f9f8;--ink:#1b2625;--muted:#53625f;--line:#b7c6c3;--rust:#a8431f;--patina:#2a6b64;--code:#1b2625;--codeink:#e3ece9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111918;--surface:#18221f;--ink:#dde8e5;--muted:#93a6a2;--line:#2c3c39;--rust:#e5805a;--patina:#62b8ac;--code:#0b1110;--codeink:#dde8e5}}
+:root[data-theme="dark"]{--bg:#111918;--surface:#18221f;--ink:#dde8e5;--muted:#93a6a2;--line:#2c3c39;--rust:#e5805a;--patina:#62b8ac;--code:#0b1110;--codeink:#dde8e5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+.lede{color:var(--muted);max-width:60ch;margin:0 0 24px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0;z-index:5;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
+.track{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--patina);transition:width .3s}
+.pct{font:500 14px "IBM Plex Mono",monospace;min-width:7ch;text-align:right}
+ol{list-style:none;margin:28px 0 0;padding:0;position:relative}
+ol:before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:var(--line)}
+li.stage{position:relative;padding-left:48px;margin-bottom:14px}
+.dot{position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font:500 13px "IBM Plex Mono",monospace;color:var(--muted)}
+.stage.done .dot{background:var(--patina);border-color:var(--patina);color:var(--bg)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px}
+summary{cursor:pointer;padding:14px 16px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.t{font-weight:600;font-size:1.1rem}.w{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.body{padding:0 16px 18px}
+.body h3{font-size:.95rem;margin:18px 0 6px;color:var(--rust)}
+.body p{margin:0 0 8px}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:4px 0;cursor:pointer}
+label.chk input{margin-top:6px;accent-color:var(--patina);width:16px;height:16px}
+label.chk input:checked+span{color:var(--muted);text-decoration:line-through}
+.pair{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
+@media(min-width:640px){.pair{grid-template-columns:1fr 1fr}}
+.pair div{min-width:0}
+.pair small{display:block;font-size:.8rem;color:var(--muted);margin-bottom:2px}
+pre{margin:0;background:var(--code);color:var(--codeink);padding:12px;border-radius:4px;overflow-x:auto;font:13px/1.5 "IBM Plex Mono",monospace}
+.proj{border-left:3px solid var(--rust);padding:2px 0 2px 12px;margin-top:14px}
+.reset{margin-top:28px;background:none;border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:4px;cursor:pointer;font:inherit}
+a{color:var(--patina)}
+</style>
+</head>
+<body>
+<main>
+<h1>Learn Rust, coming from Python</h1>
+<p class="lede">Seven stages, each building on the last. You already know variables, loops and functions, so the roadmap spends its time on what is actually new: types, ownership and the compiler. Check things off as you go; your progress is saved in this browser.</p>
+<div class="bar" role="status"><div class="track"><div class="fill" id="fill"></div></div><div class="pct" id="pct">0 / 0</div></div>
+<ol id="stages"></ol>
+<button class="reset" id="reset">Reset progress</button>
+</main>
+<script>
+const S=[
+{t:"Set up and say hello",w:"Day 1",g:"Install the toolchain and run your first program with Cargo, Rust’s build tool and package manager (think pip + venv + pytest in one).",
+c:["Install Rust with rustup (rustup.rs)","Run cargo new hello, then cargo run","Learn cargo build, cargo check and cargo test","Read a compiler error all the way through"],
+py:'print("Hello")\nname = "Ada"\nprint(f"Hi {name}")',rs:'fn main() {\n    println!("Hello");\n    let name = "Ada";\n    println!("Hi {name}");\n}',
+p:"Print a multiplication table. Use cargo check often; it is fast and catches most errors.",r:["The Rust Book, ch. 1–2","https://doc.rust-lang.org/book/"]},
+{t:"Variables, types and control flow",w:"Week 1",g:"Rust is statically typed and variables are immutable by default. Most of the syntax will feel familiar once you accept that.",
+c:["let vs let mut, and shadowing","Integers, floats, bool, char","Strings: &str vs String","Tuples and arrays","if, loop, while, for over ranges","Functions with typed parameters and return values","Expressions: the last line returns, no semicolon"],
+py:'x = 5\nx = x + 1\n\ndef sq(n):\n    return n * n',rs:'let mut x = 5;\nx = x + 1;\n\nfn sq(n: i32) -> i32 {\n    n * n\n}',
+p:"Write FizzBuzz, then a temperature converter that reads input from the user.",r:["The Rust Book, ch. 3","https://doc.rust-lang.org/book/ch03-00-common-programming-concepts.html"]},
+{t:"Ownership and borrowing",w:"Weeks 2–3",g:"The big one. Every value has one owner, and you lend it out with references. This replaces garbage collection and is why Rust is fast and memory-safe. Expect to fight the compiler here; that is the lesson.",
+c:["The three ownership rules","Move vs Copy","Borrowing with & (shared) and &mut (exclusive)","Why you can’t have a &mut alongside other references","Slices: &str and &[T]","Reading “borrow of moved value” errors"],
+py:'a = [1, 2, 3]\nb = a        # same list\nb.append(4)\nprint(a)     # [1, 2, 3, 4]',rs:'let a = vec![1, 2, 3];\nlet mut b = a;   // a is moved\nb.push(4);\n// println!("{:?}", a); // error!',
+p:"Write a function that takes &str and returns the longest word. Then make it fail on purpose and read each error.",r:["The Rust Book, ch. 4","https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html"]},
+{t:"Structs, enums and pattern matching",w:"Weeks 3–4",g:"Model your data with structs and enums. Enums in Rust carry data, and match makes sure you handle every case. Option replaces None and null.",
+c:["Define structs and add methods with impl","Enums with data inside variants","match and exhaustive checking","Option<T>: Some and None","if let and while let","Derive Debug, Clone, PartialEq"],
+py:'class Shape:\n    def __init__(self, w, h):\n        self.w, self.h = w, h\n    def area(self):\n        return self.w * self.h',rs:'struct Shape { w: f64, h: f64 }\nimpl Shape {\n    fn area(&self) -> f64 {\n        self.w * self.h\n    }\n}',
+p:"Build a Shape enum (Circle, Rect, Triangle) with an area() method using match.",r:["The Rust Book, ch. 5–6","https://doc.rust-lang.org/book/ch05-00-structs.html"]},
+{t:"Collections and error handling",w:"Weeks 4–5",g:"Rust has no exceptions. Failures are values (Result), and the ? operator keeps the code tidy. Pair that with the standard collections.",
+c:["Vec, HashMap and String in depth","Iterators: map, filter, collect","Result<T, E> and the ? operator","unwrap vs expect vs proper handling","Read and write files","Custom error types (basic)"],
+py:'try:\n    n = int(s)\nexcept ValueError:\n    n = 0\nsquares = [x*x for x in xs]',rs:'let n: i32 = s.parse().unwrap_or(0);\nlet squares: Vec<i32> =\n    xs.iter().map(|x| x * x).collect();',
+p:"Write a word-frequency counter that reads a text file and prints the top 10 words.",r:["The Rust Book, ch. 8–9","https://doc.rust-lang.org/book/ch08-00-common-collections.html"]},
+{t:"Traits, generics and lifetimes",w:"Weeks 6–8",g:"Traits are like interfaces, generics are like type hints that the compiler enforces, and lifetimes tell the compiler how long references live. Lifetimes look scary but you only need them occasionally.",
+c:["Write generic functions with trait bounds","Define and implement your own traits","Common traits: Display, From, Default, Iterator","Box<T> and Rc<T> for heap data and sharing","Lifetime annotations on functions and structs","Closures"],
+py:'from typing import Protocol\nclass Speak(Protocol):\n    def speak(self) -> str: ...',rs:'trait Speak {\n    fn speak(&self) -> String;\n}\nfn greet<T: Speak>(x: &T) {\n    println!("{}", x.speak());\n}',
+p:"Create a Speak trait with Dog and Cat types, and a function that takes any Speak.",r:["The Rust Book, ch. 10, 13, 15","https://doc.rust-lang.org/book/ch10-00-generics.html"]},
+{t:"Build real projects",w:"Weeks 8+",g:"Now repetition and real problems beat reading. Use crates from crates.io, write tests, and read other people’s Rust.",
+c:["Add dependencies in Cargo.toml (clap, serde, reqwest)","Write unit tests with #[test]","Split code into modules","Build a command-line tool end to end","Try rustlings exercises","Read the docs for a crate you use"],
+py:'# pip install requests\nimport requests\nr = requests.get(url)',rs:'// cargo add reqwest --features blocking\nlet r = reqwest::blocking::get(url)?;',
+p:"Build a CLI todo app that saves to a JSON file using clap and serde. Later, try a small web server with axum, or concurrency with threads.",r:["rustlings and Rust by Example","https://github.com/rust-lang/rustlings"]}
+];
+const K="rust-roadmap-v1";let done={};
+try{done=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){done={}}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const root=document.getElementById("stages");
+function pre(code){const p=el("pre");p.textContent=code;return p}
+S.forEach((s,i)=>{
+ const li=el("li","stage"),d=el("details"),sm=el("summary");
+ const dot=el("span","dot",i+1);
+ sm.append(el("span","t",s.t),el("span","w",s.w));
+ const b=el("div","body");
+ b.append(el("p","",s.g),el("h3","","Checklist"));
+ s.c.forEach((c,j)=>{const k=i+"-"+j,l=el("label","chk"),cb=document.createElement("input");cb.type="checkbox";cb.checked=!!done[k];
+  cb.addEventListener("change",()=>{if(cb.checked)done[k]=1;else delete done[k];save();upd()});
+  l.append(cb,el("span","",c));b.append(l)});
+ b.append(el("h3","","Python vs Rust"));
+ const pr=el("div","pair"),a=el("div"),r=el("div");
+ a.append(el("small","","Python"),pre(s.py));r.append(el("small","","Rust"),pre(s.rs));pr.append(a,r);b.append(pr);
+ const pj=el("div","proj");pj.append(el("strong","","Practice: "),document.createTextNode(s.p));b.append(pj);
+ const rd=el("p","","Read: "+s.r[0]+" — ");rd.style.marginTop="12px";const an=el("a","","open");an.href=s.r[1];an.target="_blank";an.rel="noopener";rd.append(an);b.append(rd);
+ d.append(sm,b);li.append(dot,d);root.append(li);s.li=li;
+});
+function upd(){
+ let n=0,t=0;
+ S.forEach((s,i)=>{let all=true;s.c.forEach((_,j)=>{t++;if(done[i+"-"+j])n++;else all=false});s.li.classList.toggle("done",all)});
+ document.getElementById("fill").style.width=(t?n/t*100:0)+"%";
+ document.getElementById("pct").textContent=n+" / "+t;
+}
+document.getElementById("reset").onclick=()=>{done={};save();document.querySelectorAll("input").forEach(c=>c.checked=false);upd()};
+S[0].li.querySelector("details").open=true;
+upd();
+</script>
+</body>
+</html>
